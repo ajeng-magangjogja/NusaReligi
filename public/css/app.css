@@ -1151,6 +1151,40 @@ textarea.form-control {
   color: var(--white);
   border-color: var(--green-800);
 }
+/* Perbaikan Pagination Laravel */
+.pagination nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.pagination nav svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: inline-block;
+}
+
+.pagination nav a,
+.pagination nav span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+.pagination nav > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
 
 /* Alerts */
 .alert {

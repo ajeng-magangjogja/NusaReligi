@@ -6,6 +6,7 @@
     @csrf
     @method('patch')
 
+    {{-- NAMA LENGKAP --}}
     <div class="profile-field">
         <label for="name">Nama Lengkap</label>
         <input
@@ -22,6 +23,7 @@
         @enderror
     </div>
 
+    {{-- ALAMAT EMAIL --}}
     <div class="profile-field">
         <label for="email">Alamat Email</label>
         <input
@@ -39,6 +41,7 @@
         @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
             <div class="profile-verification">
                 Email Anda belum diverifikasi.
+
                 <button form="send-verification">
                     Kirim ulang tautan verifikasi
                 </button>
@@ -52,13 +55,33 @@
         @endif
     </div>
 
+    {{-- NOMOR HP --}}
+    <div class="profile-field">
+        <label for="phone">Nomor HP</label>
+        <input
+            id="phone"
+            name="phone"
+            type="tel"
+            value="{{ old('phone', $user->phone) }}"
+            placeholder="Contoh: 081234567890"
+            autocomplete="tel"
+            inputmode="tel"
+        >
+        @error('phone')
+            <p class="profile-error">{{ $message }}</p>
+        @enderror
+    </div>
+
+    {{-- TOMBOL SIMPAN --}}
     <div>
         <button type="submit" class="profile-button">
             Simpan Perubahan
         </button>
 
         @if (session('status') === 'profile-updated')
-            <span class="profile-success">Perubahan berhasil disimpan.</span>
+            <span class="profile-success">
+                Perubahan berhasil disimpan.
+            </span>
         @endif
     </div>
 </form>

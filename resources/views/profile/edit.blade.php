@@ -8,34 +8,39 @@
                 <p>Perbarui informasi pribadi dan keamanan akun Nusa Religi Anda.</p>
             </div>
 
-            <div class="profile-card">
-                <div class="profile-card-heading">
-                    <div class="profile-icon">
-                        <i class="bi bi-person-circle"></i>
+            <div class="profile-sections">
+
+                {{-- INFORMASI PRIBADI --}}
+                <div class="profile-card">
+                    <div class="profile-card-heading">
+                        <div class="profile-icon">
+                            <i class="bi bi-person-circle"></i>
+                        </div>
+                        <div>
+                            <h2>Informasi Pribadi</h2>
+                            <p>Perbarui nama, alamat email, dan nomor HP akun Anda.</p>
+                        </div>
                     </div>
-                    <div>
-                        <h2>Informasi Pribadi</h2>
-                        <p>Perbarui nama dan alamat email akun Anda.</p>
-                    </div>
+
+                    @include('profile.partials.update-profile-information-form')
                 </div>
 
-                @include('profile.partials.update-profile-information-form')
-            </div>
+                {{-- KEAMANAN AKUN --}}
+                <div class="profile-card">
+                    <div class="profile-card-heading">
+                        <div class="profile-icon">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <div>
+                            <h2>Keamanan Akun</h2>
+                            <p>Gunakan password yang kuat untuk menjaga keamanan akun.</p>
+                        </div>
+                    </div>
 
-            <div class="profile-card">
-                <div class="profile-card-heading">
-                    <div class="profile-icon">
-                        <i class="bi bi-shield-lock"></i>
-                    </div>
-                    <div>
-                        <h2>Keamanan Akun</h2>
-                        <p>Gunakan password yang kuat untuk menjaga keamanan akun.</p>
-                    </div>
+                    @include('profile.partials.update-password-form')
                 </div>
 
-                @include('profile.partials.update-password-form')
             </div>
-
         </div>
     </div>
 
@@ -43,23 +48,24 @@
         .profile-page {
             background: #f8f5ef;
             min-height: 75vh;
-            padding: 65px 20px 80px;
+            padding: 50px 25px 65px;
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         .profile-container {
-            max-width: 850px;
+            max-width: 1100px;
+            width: 100%;
             margin: auto;
         }
 
         .profile-heading {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 32px;
         }
 
         .profile-eyebrow {
             color: #a17b38;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             letter-spacing: 3px;
         }
@@ -67,71 +73,79 @@
         .profile-heading h1 {
             color: #493525;
             font-family: 'Playfair Display', serif;
-            font-size: 34px;
-            margin: 12px 0;
+            font-size: 30px;
+            margin: 10px 0;
         }
 
         .profile-heading p {
             color: #887b6c;
-            font-size: 14px;
+            font-size: 13px;
+        }
+
+        .profile-sections {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            align-items: start;
         }
 
         .profile-card {
             background: #fff;
             border: 1px solid #eee5d8;
-            border-radius: 14px;
-            padding: 30px;
-            margin-bottom: 22px;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 0;
+            min-width: 0;
             box-shadow: 0 5px 20px rgba(70, 48, 25, .04);
         }
 
         .profile-card-heading {
             display: flex;
             align-items: center;
-            gap: 15px;
-            padding-bottom: 22px;
-            margin-bottom: 24px;
+            gap: 13px;
+            padding-bottom: 17px;
+            margin-bottom: 20px;
             border-bottom: 1px solid #eee8df;
         }
 
         .profile-icon {
-            width: 45px;
-            height: 45px;
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             background: #f6efe2;
             color: #a17b38;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 21px;
+            font-size: 19px;
             flex-shrink: 0;
         }
 
         .profile-card-heading h2 {
             color: #493525;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
-            margin: 0 0 5px;
+            margin: 0 0 4px;
         }
 
         .profile-card-heading p {
             color: #938578;
-            font-size: 12px;
+            font-size: 11px;
             margin: 0;
         }
 
         .profile-form {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 17px;
         }
 
         .profile-field label {
             display: block;
             color: #594737;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
-            margin-bottom: 9px;
+            margin-bottom: 7px;
         }
 
         .profile-field input {
@@ -139,9 +153,9 @@
             box-sizing: border-box;
             border: 1px solid #e6ddd1;
             border-radius: 8px;
-            padding: 12px 14px;
+            padding: 11px 13px;
             color: #493525;
-            font-size: 13px;
+            font-size: 12px;
             background: #fffdfa;
             outline: none;
             transition: .2s;
@@ -154,7 +168,7 @@
 
         .profile-error {
             color: #c0392b;
-            font-size: 12px;
+            font-size: 11px;
             margin-top: 6px;
         }
 
@@ -163,8 +177,8 @@
             border-radius: 8px;
             background: #87683c;
             color: white;
-            padding: 12px 23px;
-            font-size: 13px;
+            padding: 11px 21px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             transition: .2s;
@@ -177,13 +191,14 @@
 
         .profile-success {
             color: #47734c;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
+            margin-left: 8px;
         }
 
         .profile-verification {
             color: #8b6a36;
-            font-size: 12px;
+            font-size: 11px;
             margin-top: 10px;
         }
 
@@ -195,17 +210,26 @@
             background: none;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 700px) {
             .profile-page {
-                padding: 40px 15px 55px;
+                padding: 35px 15px 50px;
+            }
+
+            .profile-container {
+                max-width: 100%;
+            }
+
+            .profile-sections {
+                grid-template-columns: 1fr;
+                gap: 18px;
             }
 
             .profile-heading h1 {
-                font-size: 27px;
+                font-size: 26px;
             }
 
             .profile-card {
-                padding: 20px;
+                padding: 19px;
             }
         }
     </style>

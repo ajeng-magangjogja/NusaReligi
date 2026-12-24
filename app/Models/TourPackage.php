@@ -10,8 +10,15 @@ class TourPackage extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'slug', 'description', 'duration', 'price',
-        'facilities', 'exclusions', 'is_published',
+        'name',
+        'slug',
+        'description',
+        'duration',
+        'route',
+        'price',
+        'facilities',
+        'exclusions',
+        'is_published',
     ];
 
     protected $casts = [
