@@ -19,26 +19,62 @@
             <div>
                 <div class="card" style="
                     height: 340px;
-                    background: linear-gradient(135deg, var(--green-900), var(--green-700));
                     border-radius: var(--radius-lg);
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    color: var(--gold-300);
                     box-shadow: var(--shadow-md);
-                    border: 1px solid rgba(197, 160, 89, 0.3);
+                    overflow: hidden;
+                    position: relative;
+                    padding: 0;
                 ">
-                    <i class="bi bi-bus-front" style="font-size: 72px; margin-bottom: 12px"></i>
-                    <span style="
-                        font-size: 15px;
-                        color: var(--gold-200);
-                        letter-spacing: 1px;
-                        text-transform: uppercase;
-                        font-weight: 600;
+                    @php
+                        // Sesuaikan slug paket dan nama file gambar di folder public/images/
+                        $pkgImage = match($package->slug) {
+                            'paket-ziarah-wali-songo-3-hari' => 'paket-ziarah.jpeg',
+                            'paket-ziarah-demak-kudus'       => 'hero-menara-kudus-opt.jpg',
+                            default                          => 'paket-ziarah.jpeg',
+                        };
+                    @endphp
+
+                    <img 
+                    src="{{ $package->image ? asset('storage/' . $package->image) : asset('images/paket-ziarah.jpeg') }}" 
+                    alt="{{ $package->name }}" 
+                    style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                    >
+
+                    {{-- Overlay Gradasi --}}
+                    <div style="
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 50%;
+                        background: linear-gradient(to top, rgba(11, 36, 24, 0.9), transparent);
+                        display: flex;
+                        align-items: flex-end;
+                        padding: 20px;
                     ">
-                        Wisata Ziarah Nusantara
-                    </span>
+                        {{-- Tulisan di Atas Gambar --}}
+                        <div>
+                            <span style="
+                                font-size: 13px;
+                                color: var(--gold-200);
+                                letter-spacing: 1px;
+                                text-transform: uppercase;
+                                font-weight: 600;
+                                display: block;
+                                margin-bottom: 4px;
+                            ">
+                                Paket Perjalanan
+                            </span>
+                            <span style="
+                                font-size: 20px;
+                                color: var(--white);
+                                font-family: var(--font-serif);
+                                line-height: 1.2;
+                            ">
+                                {{ $package->name }}
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -59,6 +95,24 @@
                     {{ $package->name }}
                 </h1>
 
+                {{-- RUTE / ITINERARY PERJALANAN --}}
+                @if($package->itinerary)
+                    <p style="
+                        color: var(--ink-500);
+                        font-size: 15px;
+                        display: flex;
+                        align-items: flex-start;
+                        gap: 8px;
+                        margin-bottom: 12px;
+                    ">
+                        <i class="bi bi-signpost-split" style="color: var(--gold-500); margin-top: 3px; flex-shrink: 0;"></i>
+                        <span>
+                            <strong style="color: var(--green-900)">Rute Perjalanan:</strong>
+                            <span style="white-space: pre-line;">{{ trim($package->itinerary) }}</span>
+                        </span>
+                    </p>
+                @endif
+
                 {{-- DURASI --}}
                 <p style="
                     color: var(--ink-500);
@@ -71,24 +125,6 @@
                     <i class="bi bi-clock-history" style="color: var(--gold-500)"></i>
                     <span>Durasi: {{ $package->duration }}</span>
                 </p>
-
-                {{-- RUTE PERJALANAN --}}
-                @if($package->route)
-                    <p style="
-                        color: var(--ink-500);
-                        font-size: 15px;
-                        display: flex;
-                        align-items: flex-start;
-                        gap: 8px;
-                        margin-bottom: 20px;
-                    ">
-                        <i class="bi bi-signpost-split" style="color: var(--gold-500); margin-top: 3px"></i>
-                        <span>
-                            <strong style="color: var(--green-900)">Rute Perjalanan:</strong>
-                            {{ $package->route }}
-                        </span>
-                    </p>
-                @endif
 
                 {{-- HARGA --}}
                 @if($package->price)

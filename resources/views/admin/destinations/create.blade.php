@@ -13,6 +13,16 @@
 </div>
 
 <div class="card-form">
+  @if($errors->any())
+    <div style="background:#fee2e2; color:#991b1b; padding:12px 16px; border-radius:8px; margin-bottom:20px">
+      <ul style="margin:0; padding-left:18px">
+        @foreach($errors->all() as $error)
+          <li>{{ $error }}</li>
+        @endforeach
+      </ul>
+    </div>
+  @endif
+
   <form method="POST" action="{{ route('admin.destinations.store') }}" enctype="multipart/form-data">
     @csrf
     
@@ -53,6 +63,17 @@
       <input type="text" id="location" name="location" class="form-control" value="{{ old('location') }}" placeholder="Contoh: Kadilangu, Demak, Jawa Tengah">
     </div>
 
+    <div class="grid grid-2" style="gap: 16px; margin-bottom: 20px">
+      <div class="form-group">
+        <label for="opening_hours">Jam Operasional / Waktu Ziarah</label>
+        <textarea id="opening_hours" name="opening_hours" class="form-control" rows="3" placeholder="Contoh:&#10;Senin - Kamis: 08.00 - 17.00 WIB&#10;Jumat Pon/Kliwon/Pahing: hingga 17.00 WIB">{{ old('opening_hours') }}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="maps_url">Link Peta Lokasi (Google Maps)</label>
+        <input type="url" id="maps_url" name="maps_url" class="form-control" value="{{ old('maps_url') }}" placeholder="https://maps.app.goo.gl/...">
+      </div>
+    </div>
+
     <div class="form-group" style="margin-bottom: 20px">
       <label for="description">Deskripsi Ringkas</label>
       <textarea id="description" name="description" class="form-control" rows="3" placeholder="Tuliskan gambaran ringkas mengenai destinasi ini...">{{ old('description') }}</textarea>
@@ -63,10 +84,16 @@
       <textarea id="history" name="history" class="form-control" style="min-height: 150px" placeholder="Tuliskan sejarah jejak dakwah dan keistimewaan makam/masjid...">{{ old('history') }}</textarea>
     </div>
 
-    <div class="form-group" style="margin-bottom: 24px">
-      <label for="image">Foto / Gambar Destinasi</label>
+    <div class="form-group" style="margin-bottom: 20px">
+      <label for="image">Foto / Gambar Utama Destinasi</label>
       <input type="file" id="image" name="image" class="form-control" accept="image/*">
       <small style="color:var(--ink-500); display:block; margin-top:6px">Format: JPG, PNG, WEBP (maksimal 2MB).</small>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 24px">
+      <label for="gallery">Galeri Foto Tambahan (Opsional)</label>
+      <input type="file" id="gallery" name="gallery[]" class="form-control" accept="image/*" multiple>
+      <small style="color:var(--ink-500); display:block; margin-top:6px">Bisa memilih lebih dari 1 foto sekaligus. Format: JPG, PNG, WEBP (maksimal 2MB/foto).</small>
     </div>
 
     <div class="form-group" style="margin-bottom: 28px">

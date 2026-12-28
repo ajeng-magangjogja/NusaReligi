@@ -11,11 +11,14 @@ class Destination extends Model
 
     protected $fillable = [
         'name', 'slug', 'figure_name', 'description', 'history',
-        'location', 'city', 'province', 'island', 'category', 'image', 'is_published',
+        'opening_hours', 'maps_url',
+        'location', 'city', 'province', 'island', 'category',
+        'image', 'gallery', 'is_published',
     ];
 
     protected $casts = [
         'is_published' => 'boolean',
+        'gallery' => 'array',
     ];
 
     protected $appends = ['image_url'];
@@ -50,6 +53,21 @@ class Destination extends Model
             }
         }
     }
+
+    public function deleteGalleryFiles(): void
+    {
+        if (empty($this->gallery) || !is_array($this->gallery)) {
+            return;
+        }
+        foreach ($this->gallery as $img) {
+            foreach ([public_path($img), storage_path('app/public/' . $img)] as $path) {
+                if (is_file($path)) {
+                    @unlink($path);
+                }
+            }
+        }
+    }
+
     public function tourPackages()
     {
         return $this->belongsToMany(TourPackage::class, 'destination_package');

@@ -13,13 +13,35 @@
 </div>
 
 <div class="card-form">
-  <form method="POST" action="{{ route('admin.packages.update', $package) }}">
+  @if($errors->any())
+    <div style="background:#fee2e2; color:#991b1b; padding:12px 16px; border-radius:8px; margin-bottom:20px">
+      <ul style="margin:0; padding-left:18px">
+        @foreach($errors->all() as $error)
+          <li>{{ $error }}</li>
+        @endforeach
+      </ul>
+    </div>
+  @endif
+
+  <form method="POST" action="{{ route('admin.packages.update', $package) }}" enctype="multipart/form-data">
     @csrf
     @method('PUT')
 
     <div class="form-group" style="margin-bottom: 20px">
       <label for="name">Nama Paket Ziarah <span style="color:#b91c1c">*</span></label>
       <input type="text" id="name" name="name" class="form-control" value="{{ old('name', $package->name) }}" required>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 20px">
+      <label for="image">Foto Sampul Paket</label>
+      @if($package->image)
+        <div style="margin-bottom: 10px">
+          <img src="{{ asset('storage/' . $package->image) }}" alt="{{ $package->name }}" style="max-width: 240px; height: 140px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-light); display: block">
+          <small style="color: var(--ink-500)">Foto saat ini. Upload file baru di bawah jika ingin menggantinya.</small>
+        </div>
+      @endif
+      <input type="file" id="image" name="image" class="form-control" accept="image/jpeg,image/jpg,image/png,image/webp">
+      <small style="color:var(--ink-500); display:block; margin-top:6px">Format: JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</small>
     </div>
 
     <div class="grid grid-2" style="gap: 16px; margin-bottom: 20px">
@@ -39,6 +61,11 @@
     </div>
 
     <div class="form-group" style="margin-bottom: 20px">
+      <label for="itinerary">Rute / Itinerary Perjalanan</label>
+      <textarea id="itinerary" name="itinerary" class="form-control" rows="4" placeholder="Hari 1: Berangkat - Makam Sunan Kalijaga - Masjid Agung Demak&#10;Hari 2: Makam Sunan Kudus - Makam Sunan Muria">{{ old('itinerary', $package->itinerary) }}</textarea>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 20px">
       <label for="facilities">Fasilitas Termasuk</label>
       <textarea id="facilities" name="facilities" class="form-control" rows="3">{{ old('facilities', $package->facilities) }}</textarea>
     </div>
@@ -49,16 +76,19 @@
     </div>
 
     <div class="form-group" style="margin-bottom: 24px">
-      <label for="destinations">Destinasi yang Dikunjungi</label>
-      @php $selected = $package->destinations->pluck('id')->toArray(); @endphp
-      <select id="destinations" name="destinations[]" class="form-control" multiple style="min-height: 150px">
-        @foreach($destinations as $d)
-          <option value="{{ $d->id }}" {{ in_array($d->id, old('destinations', $selected)) ? 'selected' : '' }}>
-            {{ $d->name }} ({{ $d->city }})
-          </option>
-        @endforeach
-      </select>
-      <small style="color:var(--ink-500); display:block; margin-top:6px">Tahan tombol Ctrl (Windows) / Cmd (Mac) untuk memilih beberapa destinasi.</small>
+      <label style="display:block; margin-bottom:8px">Destinasi yang Dikunjungi</label>
+      @php $selected = old('destinations', $package->destinations->pluck('id')->toArray()); @endphp
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:10px; max-height:240px; overflow-y:auto; padding:12px; border:1px solid var(--border-light); border-radius:8px; background:#fff">
+        @forelse($destinations as $d)
+          <label style="display:flex; align-items:center; gap:8px; font-weight:400; cursor:pointer; margin:0; font-size:14px">
+            <input type="checkbox" name="destinations[]" value="{{ $d->id }}" {{ in_array($d->id, $selected) ? 'checked' : '' }} style="width:16px; height:16px">
+            <span>{{ $d->name }} <small style="color:var(--ink-500)">({{ $d->city }})</small></span>
+          </label>
+        @empty
+          <span style="color:var(--ink-500); font-size:13.5px">Belum ada destinasi tersedia.</span>
+        @endforelse
+      </div>
+      <small style="color:var(--ink-500); display:block; margin-top:6px">Centang satu atau lebih destinasi yang termasuk dalam paket ini.</small>
     </div>
 
     <div class="form-group" style="margin-bottom: 28px">

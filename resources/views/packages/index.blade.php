@@ -15,8 +15,21 @@
       <div class="grid grid-3">
         @foreach($packages as $p)
           <a href="{{ route('packages.show', $p->slug) }}" class="pkg-card">
-            <div class="img">
-              <i class="bi bi-bus-front"></i>
+            <div class="img" style="overflow: hidden; padding: 0;">
+              @php
+                // Sesuaikan slug paket dan nama file gambar di folder public/images/
+                $pkgImage = match($p->slug) {
+                  'paket-ziarah-wali-songo-3-hari' => 'paket-ziarah.jpeg',
+                  'paket-ziarah-demak-kudus'       => 'hero-menara-kudus-opt.jpg',
+                  default                          => 'paket-ziarah.jpeg',
+                };
+              @endphp
+
+              <img 
+                src="{{ $p->image ? asset('storage/' . $p->image) : asset('images/paket-ziarah.jpeg') }}" 
+                alt="{{ $p->name }}"
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+              >
             </div>
             <div class="meta">
               <span class="badge badge-gold" style="align-self:flex-start; margin-bottom:10px">Paket Resmi</span>

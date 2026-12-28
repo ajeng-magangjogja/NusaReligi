@@ -16,10 +16,11 @@
   <table class="table">
     <thead>
       <tr>
-        <th style="width: 25%">Nama Destinasi</th>
-        <th style="width: 20%">Tokoh / Figur</th>
-        <th style="width: 20%">Lokasi</th>
-        <th style="width: 15%">Kategori</th>
+        <th style="width: 22%">Nama Destinasi</th>
+        <th style="width: 16%">Tokoh / Figur</th>
+        <th style="width: 17%">Lokasi</th>
+        <th style="width: 13%">Jam Operasional</th>
+        <th style="width: 12%">Kategori</th>
         <th style="width: 10%">Status</th>
         <th style="width: 10%; text-align:right">Aksi</th>
       </tr>
@@ -32,6 +33,9 @@
           </td>
           <td>{{ $d->figure_name ?: '-' }}</td>
           <td>{{ $d->city }}, {{ $d->province }}</td>
+          <td title="{{ $d->opening_hours }}">
+            {{ $d->opening_hours ? \Illuminate\Support\Str::words($d->opening_hours, 6, '...') : '-' }}
+          </td>
           <td>
             <span class="badge badge-gold">{{ $d->category ?: 'Ziarah' }}</span>
           </td>
@@ -59,7 +63,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="6" class="empty">
+          <td colspan="7" class="empty">
             <i class="bi bi-inbox" style="font-size:36px; display:block; margin-bottom:8px"></i>
             Belum ada destinasi. Klik tombol di atas untuk menambah destinasi baru.
           </td>

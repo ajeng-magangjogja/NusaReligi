@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\TourPackage;
 use App\Models\Destination;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class TourPackageController extends Controller
@@ -18,7 +19,7 @@ class TourPackageController extends Controller
 
     public function create()
     {
-        $destinations = Destination::published()->orderBy('name')->get();
+        $destinations = Destination::orderBy('name')->get();
         return view('admin.packages.create', compact('destinations'));
     }
 
@@ -26,7 +27,9 @@ class TourPackageController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
+            'image' => 'nullable|file|max:10240',
             'description' => 'nullable|string',
+            'itinerary' => 'nullable|string',
             'duration' => 'nullable|string|max:255',
             'price' => 'nullable|numeric',
             'facilities' => 'nullable|string',
@@ -35,6 +38,10 @@ class TourPackageController extends Controller
             'destinations' => 'nullable|array',
             'destinations.*' => 'exists:destinations,id',
         ]);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('packages', 'public');
+        }
 
         $data['slug'] = Str::slug($data['name']) . '-' . uniqid();
         $data['is_published'] = $request->boolean('is_published', true);
@@ -49,7 +56,7 @@ class TourPackageController extends Controller
 
     public function edit(TourPackage $package)
     {
-        $destinations = Destination::published()->orderBy('name')->get();
+        $destinations = Destination::orderBy('name')->get();
         $package->load('destinations');
         return view('admin.packages.edit', compact('package', 'destinations'));
     }
@@ -58,7 +65,9 @@ class TourPackageController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
+            'image' => 'nullable|mimes:jpeg,jpg,png,webp|max:10240',
             'description' => 'nullable|string',
+            'itinerary' => 'nullable|string',
             'duration' => 'nullable|string|max:255',
             'price' => 'nullable|numeric',
             'facilities' => 'nullable|string',
@@ -67,6 +76,14 @@ class TourPackageController extends Controller
             'destinations' => 'nullable|array',
             'destinations.*' => 'exists:destinations,id',
         ]);
+
+        if ($request->hasFile('image')) {
+            // Hapus gambar lama jika ada
+            if ($package->image && Storage::disk('public')->exists($package->image)) {
+                Storage::disk('public')->delete($package->image);
+            }
+            $data['image'] = $request->file('image')->store('packages', 'public');
+        }
 
         $data['is_published'] = $request->boolean('is_published');
         $destIds = $data['destinations'] ?? [];
@@ -80,6 +97,11 @@ class TourPackageController extends Controller
 
     public function destroy(TourPackage $package)
     {
+        if ($package->image && Storage::disk('public')->exists($package->image)) {
+            Storage::disk('public')->delete($package->image);
+        }
+
+        $package->destinations()->detach();
         $package->delete();
         return redirect()->route('admin.packages.index')->with('success', 'Paket wisata berhasil dihapus.');
     }

@@ -55,8 +55,17 @@
     <div class="grid grid-3">
       @foreach($packages as $p)
         <a href="{{ route('packages.show', $p->slug) }}" class="pkg-card">
-          <div class="img">
-            <i class="bi bi-bus-front"></i>
+          <div class="img" style="overflow: hidden; padding: 0;">
+            @if($p->image)
+              <img 
+                src="{{ asset('storage/' . $p->image) }}" 
+                alt="{{ $p->name }}" 
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                loading="lazy"
+              >
+            @else
+              <i class="bi bi-bus-front"></i>
+            @endif
           </div>
           <div class="meta">
             <span class="badge badge-gold" style="align-self:flex-start; margin-bottom:10px">Paket Resmi</span>

@@ -127,7 +127,15 @@
     </div>
     <div class="grid grid-4">
       @forelse($regions as $r)
-        <a href="{{ route('destinations.index', ['island' => $r->island]) }}" class="region-card">
+        @php
+          $imgWilayah = 'images/' . strtolower($r->island) . '.jpg';
+        @endphp
+        <a href="{{ route('destinations.index', ['island' => $r->island]) }}" 
+           class="region-card"
+           @if(file_exists(public_path($imgWilayah)))
+             style="background: linear-gradient(to top, rgba(10, 40, 20, 0.85), rgba(10, 40, 20, 0.3)), url('{{ asset($imgWilayah) }}') center/cover no-repeat;"
+           @endif
+        >
           <i class="bi bi-geo-alt-fill icon"></i>
           <div class="content">
             <h3>{{ $r->island }}</h3>
@@ -159,8 +167,17 @@
     <div class="grid grid-3">
       @forelse($packages as $p)
         <a href="{{ route('packages.show', $p->slug) }}" class="pkg-card">
-          <div class="img">
-            <i class="bi bi-bus-front"></i>
+          <div class="img" style="overflow: hidden; padding: 0;">
+            @if($p->image)
+              <img 
+                src="{{ asset('storage/' . $p->image) }}" 
+                alt="{{ $p->name }}" 
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                loading="lazy"
+              >
+            @else
+              <i class="bi bi-bus-front"></i>
+            @endif
           </div>
           <div class="meta">
             <span class="badge badge-gold" style="align-self:flex-start; margin-bottom:10px">Paket Resmi</span>
@@ -212,7 +229,7 @@
       </div>
       <div>
         <div class="card" style="padding: 0; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-md)">
-          <img src="{{ asset('images/destinations/masjid-agung-demak.svg') }}" alt="Masjid Agung Demak" style="width:100%; aspect-ratio: 4/3; object-fit: cover" loading="lazy">
+          <img src="{{ asset('images/Hal-Beranda.jpeg') }}" alt="NusaReligi.id" style="width:100%; aspect-ratio: 4/3; object-fit: cover" loading="lazy">
         </div>
       </div>
     </div>

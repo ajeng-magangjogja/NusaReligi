@@ -13,6 +13,16 @@
 </div>
 
 <div class="card-form">
+  @if($errors->any())
+    <div style="background:#fee2e2; color:#991b1b; padding:12px 16px; border-radius:8px; margin-bottom:20px">
+      <ul style="margin:0; padding-left:18px">
+        @foreach($errors->all() as $error)
+          <li>{{ $error }}</li>
+        @endforeach
+      </ul>
+    </div>
+  @endif
+
   <form method="POST" action="{{ route('admin.destinations.update', $destination) }}" enctype="multipart/form-data">
     @csrf
     @method('PUT')
@@ -54,6 +64,17 @@
       <input type="text" id="location" name="location" class="form-control" value="{{ old('location', $destination->location) }}">
     </div>
 
+    <div class="grid grid-2" style="gap: 16px; margin-bottom: 20px">
+      <div class="form-group">
+        <label for="opening_hours">Jam Operasional / Waktu Ziarah</label>
+        <textarea id="opening_hours" name="opening_hours" class="form-control" rows="3" placeholder="Contoh:&#10;Senin - Kamis: 08.00 - 17.00 WIB&#10;Jumat Pon/Kliwon/Pahing: hingga 17.00 WIB">{{ old('opening_hours', $destination->opening_hours) }}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="maps_url">Link Peta Lokasi (Google Maps)</label>
+        <input type="url" id="maps_url" name="maps_url" class="form-control" value="{{ old('maps_url', $destination->maps_url) }}" placeholder="https://maps.app.goo.gl/...">
+      </div>
+    </div>
+
     <div class="form-group" style="margin-bottom: 20px">
       <label for="description">Deskripsi Ringkas</label>
       <textarea id="description" name="description" class="form-control" rows="3">{{ old('description', $destination->description) }}</textarea>
@@ -64,8 +85,8 @@
       <textarea id="history" name="history" class="form-control" style="min-height: 150px">{{ old('history', $destination->history) }}</textarea>
     </div>
 
-    <div class="form-group" style="margin-bottom: 24px">
-      <label for="image">Gambar / Foto Destinasi</label>
+    <div class="form-group" style="margin-bottom: 20px">
+      <label for="image">Gambar / Foto Utama Destinasi</label>
       @if($destination->image_url)
         <div style="margin-bottom: 12px; display:flex; align-items:center; gap:16px">
           <img src="{{ $destination->image_url }}" alt="Preview" style="height: 90px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-light)">
@@ -73,6 +94,19 @@
         </div>
       @endif
       <input type="file" id="image" name="image" class="form-control" accept="image/*">
+    </div>
+
+    <div class="form-group" style="margin-bottom: 24px">
+      <label for="gallery">Galeri Foto Tambahan (Opsional)</label>
+      @if(!empty($destination->gallery) && count($destination->gallery) > 0)
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom: 12px">
+          @foreach($destination->gallery as $photo)
+            <img src="{{ asset($photo) }}" alt="Galeri" style="height: 70px; width: 90px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-light)">
+          @endforeach
+        </div>
+      @endif
+      <input type="file" id="gallery" name="gallery[]" class="form-control" accept="image/*" multiple>
+      <small style="color:var(--ink-500); display:block; margin-top:6px">Pilih foto baru untuk ditambahkan ke galeri. Format: JPG, PNG, WEBP (maksimal 2MB/foto).</small>
     </div>
 
     <div class="form-group" style="margin-bottom: 28px">

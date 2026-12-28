@@ -58,7 +58,7 @@
         </div>
 
         <div class="card" style="padding: 0; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-md)">
-          <img src="{{ asset('images/destinations/masjid-menara-kudus.svg') }}" alt="Masjid Menara Kudus" style="width: 100%; aspect-ratio: 4/3; object-fit: cover" loading="lazy">
+          <img src="{{ asset('images/Hal-Beranda.jpeg') }}" alt="NusaReligi.id" style="width: 100%; aspect-ratio: 4/3; object-fit: cover" loading="lazy">
         </div>
       </div>
     </div>

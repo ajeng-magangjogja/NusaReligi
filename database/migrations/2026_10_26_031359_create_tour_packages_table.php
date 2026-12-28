@@ -12,7 +12,9 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
+            $table->string('image')->nullable();
             $table->text('description')->nullable();
+            $table->text('itinerary')->nullable();
             $table->string('duration')->nullable();
             $table->decimal('price', 12, 2)->nullable();
             $table->text('facilities')->nullable();

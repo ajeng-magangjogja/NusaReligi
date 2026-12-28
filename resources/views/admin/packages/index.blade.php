@@ -16,12 +16,13 @@
   <table class="table">
     <thead>
       <tr>
-        <th style="width: 30%">Nama Paket</th>
-        <th style="width: 15%">Durasi</th>
-        <th style="width: 18%">Estimasi Biaya</th>
-        <th style="width: 12%">Destinasi</th>
-        <th style="width: 10%">Status</th>
-        <th style="width: 15%; text-align:right">Aksi</th>
+        <th style="width: 22%">Nama Paket</th>
+        <th style="width: 22%">Rute / Itinerary</th>
+        <th style="width: 12%">Durasi</th>
+        <th style="width: 14%">Estimasi Biaya</th>
+        <th style="width: 10%">Destinasi</th>
+        <th style="width: 8%">Status</th>
+        <th style="width: 12%; text-align:right">Aksi</th>
       </tr>
     </thead>
     <tbody>
@@ -29,6 +30,9 @@
         <tr>
           <td>
             <strong>{{ $p->name }}</strong>
+          </td>
+          <td style="max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ $p->itinerary }}">
+            {{ $p->itinerary ?: '-' }}
           </td>
           <td>{{ $p->duration }}</td>
           <td>
@@ -61,7 +65,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="6" class="empty">
+          <td colspan="7" class="empty">
             <i class="bi bi-inbox" style="font-size:36px; display:block; margin-bottom:8px"></i>
             Belum ada paket wisata. Klik tombol di atas untuk menambah paket baru.
           </td>

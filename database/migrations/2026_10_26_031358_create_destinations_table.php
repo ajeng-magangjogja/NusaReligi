@@ -15,12 +15,15 @@ return new class extends Migration
             $table->string('figure_name')->nullable();
             $table->text('description')->nullable();
             $table->longText('history')->nullable();
+            $table->text('opening_hours')->nullable();
+            $table->string('maps_url', 500)->nullable();
             $table->string('location')->nullable();
             $table->string('city')->nullable();
             $table->string('province')->nullable();
             $table->string('island')->nullable();
             $table->string('category')->nullable();
             $table->string('image')->nullable();
+            $table->json('gallery')->nullable();
             $table->boolean('is_published')->default(true);
             $table->timestamps();
         });

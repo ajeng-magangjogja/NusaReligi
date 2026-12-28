@@ -11,16 +11,69 @@
     </div>
 
     <div class="grid grid-2" style="align-items: start; gap: 40px">
+      {{-- Kolom Kiri: Foto Utama, Galeri, Jam Operasional & Peta Lokasi --}}
       <div>
         <div class="card" style="padding: 0; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-md)">
           @if($destination->image_url)
-            <img src="{{ $destination->image_url }}" alt="{{ $destination->name }}" style="width: 100%; aspect-ratio: 4/3; object-fit: cover" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/destinations/default-destination.svg') }}'">
+            <img id="main-destination-img" src="{{ $destination->image_url }}" alt="{{ $destination->name }}" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/destinations/default-destination.svg') }}'">
           @else
-            <img src="{{ asset('images/destinations/default-destination.svg') }}" alt="{{ $destination->name }}" style="width: 100%; aspect-ratio: 4/3; object-fit: cover" loading="lazy">
+            <img id="main-destination-img" src="{{ asset('images/destinations/default-destination.svg') }}" alt="{{ $destination->name }}" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block" loading="lazy">
           @endif
+        </div>
+
+        {{-- 1. Galeri Foto Tambahan --}}
+        @if(!empty($destination->gallery) && count($destination->gallery) > 0)
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px">
+            @foreach($destination->gallery as $photo)
+              <button type="button"
+                onclick="document.getElementById('main-destination-img').src='{{ asset($photo) }}'"
+                style="padding: 0; border: 2px solid var(--border-light); border-radius: 10px; overflow: hidden; cursor: pointer; background: none;">
+                <img src="{{ asset($photo) }}"
+                     alt="Galeri {{ $destination->name }}"
+                     style="width: 100%; height: 72px; object-fit: cover; display: block"
+                     loading="lazy">
+              </button>
+            @endforeach
+          </div>
+        @endif
+
+        {{-- 2. Jam Operasional / Waktu Ziarah & 3. Tombol Peta Lokasi --}}
+        <div class="card" style="margin-top: 20px; padding: 22px; border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm)">
+          <h3 style="font-size: 16px; font-weight: 600; color: var(--green-900); margin-bottom: 16px; display: flex; align-items: center; gap: 8px">
+            <i class="bi bi-clock-fill" style="color: var(--gold-500)"></i>
+            Jam Operasional & Waktu Ziarah
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 14px; font-size: 14.5px; color: var(--ink-700); margin-bottom: 20px">
+            <div style="padding-bottom: 12px; border-bottom: 1px solid var(--border-light)">
+              <div style="font-size: 12.5px; color: var(--ink-500); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600">
+                Waktu Buka
+              </div>
+              <div style="color: var(--green-900); font-weight: 600; line-height: 1.55; white-space: pre-line">{{ $destination->opening_hours ?? '05.00 – 22.00 WIB' }}</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <span style="color: var(--ink-500)">Rekomendasi Waktu</span>
+              <strong style="color: var(--green-900)">Pagi atau Sore hari</strong>
+            </div>
+          </div>
+
+          @php
+            $mapsQuery = $destination->name . ' ' . ($destination->location ?: ($destination->city . ', ' . $destination->province));
+            $mapsUrl = !empty($destination->maps_url)
+              ? $destination->maps_url
+              : 'https://www.google.com/maps/search/?api=1&query=' . urlencode($mapsQuery);
+          @endphp
+          <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer"
+             class="btn"
+             style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--green-900); color: #fff; padding: 12px 16px; border-radius: 10px; text-decoration: none; font-weight: 500">
+            <i class="bi bi-geo-alt-fill" style="color: var(--gold-500)"></i>
+            Buka Peta Lokasi (Google Maps)
+          </a>
         </div>
       </div>
 
+      {{-- Kolom Kanan: Info Destinasi --}}
       <div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px">
           @if($destination->category)
