@@ -125,12 +125,12 @@
     </div>
 
     @if($nearby->count())
-      <div style="margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border-light)">
+      <div class="nearby-section" style="margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border-light)">
         <h2 class="section-title">Destinasi Ziarah Lainnya</h2>
         <p class="section-sub">Destinasi ziarah bersejarah lain yang berada di wilayah terdekat.</p>
-        <div class="grid grid-3">
+        <div class="grid grid-4" style="gap: 14px">
           @foreach($nearby as $n)
-            <a href="{{ route('destinations.show', $n->slug) }}" class="dest-card">
+            <a href="{{ route('destinations.show', $n->slug) }}" class="dest-card nearby-card">
               <div class="img-wrap">
                 @if($n->image_url)
                   <img src="{{ $n->image_url }}" alt="{{ $n->name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/destinations/default-destination.svg') }}'">
@@ -157,5 +157,36 @@
     @endif
   </div>
 </section>
+
+<style>
+  /* Mengecilkan kartu Destinasi Ziarah Lainnya agar pas 4 kolom */
+  .nearby-card .img-wrap {
+    height: 140px !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+  .nearby-card .meta {
+    padding: 12px !important;
+  }
+  .nearby-card .badges {
+    margin-bottom: 6px !important;
+  }
+  .nearby-card .badge {
+    font-size: 10.5px !important;
+    padding: 2px 7px !important;
+  }
+  .nearby-card h3 {
+    font-size: 14.5px !important;
+    margin-bottom: 4px !important;
+    line-height: 1.35 !important;
+  }
+  .nearby-card .loc {
+    font-size: 11.5px !important;
+    margin-bottom: 8px !important;
+  }
+  .nearby-card .card-footer-btn {
+    padding-top: 8px !important;
+    font-size: 12px !important;
+  }
+</style>
 
 @endsection

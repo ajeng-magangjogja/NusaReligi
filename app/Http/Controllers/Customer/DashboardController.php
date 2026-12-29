@@ -10,7 +10,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $destinations = Destination::published()->latest()->take(6)->get();
+        $destinations = Destination::published()->latest()->take(4)->get();
         $packages = TourPackage::published()->latest()->take(4)->get();
         return view('customer.dashboard', compact('destinations', 'packages'));
     }

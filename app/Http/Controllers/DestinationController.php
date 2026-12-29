@@ -37,7 +37,7 @@ class DestinationController extends Controller
             $query->orderBy('name');
         }
 
-        $destinations = $query->paginate(12)->withQueryString();
+        $destinations = $query->paginate(6)->withQueryString();
 
         $provinces = Destination::published()->distinct()->pluck('province')->filter()->sort()->values();
         $islands = Destination::published()->distinct()->pluck('island')->filter()->sort()->values();

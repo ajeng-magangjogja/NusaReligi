@@ -334,7 +334,7 @@
 <!-- Footer -->
 <footer class="site-footer">
     <div class="container">
-        <div class="grid grid-3">
+        <div class="grid grid-3" style="grid-template-columns: 1.2fr 0.6fr 1.2fr;">
 
             <div>
                 <h3>{{ $siteName }}</h3>
@@ -387,7 +387,7 @@
                 <p>
                     <i class="bi bi-geo-alt"
                        style="color:var(--gold-300);margin-right:8px"></i>
-                    Jejak Spiritual & Budaya Nusantara
+                    Jejak Spiritual & Budaya Nusantara, Yogyakarta, Indonesia.
                 </p>
             </div>
 

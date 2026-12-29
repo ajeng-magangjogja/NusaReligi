@@ -63,7 +63,7 @@
   </div>
 </section>
 
-<!-- 3. Featured Destinations (Grid & Cards) -->
+<!-- 3. Featured Destinations (Grid 4 & Compact Cards) -->
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -76,33 +76,33 @@
       </a>
     </div>
 
-    <div class="grid grid-3">
-      @forelse($featuredDestinations as $d)
+    <div class="grid grid-4" style="gap: 16px">
+      @forelse($featuredDestinations->take(4) as $d)
         <a href="{{ route('destinations.show', $d->slug) }}" class="dest-card">
-          <div class="img-wrap">
+          <div class="img-wrap" style="height: 140px; aspect-ratio: 16/10;">
             @if($d->image_url)
               <img src="{{ $d->image_url }}" alt="{{ $d->name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/destinations/default-destination.svg') }}'">
             @else
               <img src="{{ asset('images/destinations/default-destination.svg') }}" alt="{{ $d->name }}" loading="lazy">
             @endif
           </div>
-          <div class="meta">
-            <div class="badges">
+          <div class="meta" style="padding: 12px;">
+            <div class="badges" style="gap: 5px; margin-bottom: 6px;">
               @if($d->category)
-                <span class="badge badge-gold">{{ $d->category }}</span>
+                <span class="badge badge-gold" style="font-size: 10.5px; padding: 2px 7px;">{{ $d->category }}</span>
               @endif
               @if($d->figure_name)
-                <span class="badge">{{ $d->figure_name }}</span>
+                <span class="badge" style="font-size: 10.5px; padding: 2px 7px;">{{ $d->figure_name }}</span>
               @endif
             </div>
-            <h3>{{ $d->name }}</h3>
-            <p class="loc">
+            <h3 style="font-size: 15px; line-height: 1.35; margin-bottom: 4px;">{{ $d->name }}</h3>
+            <p class="loc" style="font-size: 11.5px; margin-bottom: 6px;">
               <i class="bi bi-geo-alt-fill"></i> {{ $d->city }}, {{ $d->province }}
             </p>
             @if($d->description)
-              <p class="desc">{{ \Illuminate\Support\Str::limit($d->description, 95) }}</p>
+              <p class="desc" style="font-size: 12px; line-height: 1.4; margin-bottom: 8px;">{{ \Illuminate\Support\Str::limit($d->description, 75) }}</p>
             @endif
-            <div class="card-footer-btn">
+            <div class="card-footer-btn" style="padding-top: 8px; font-size: 12px;">
               <span>Lihat Detail Lengkap <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
@@ -127,14 +127,9 @@
     </div>
     <div class="grid grid-4">
       @forelse($regions as $r)
-        @php
-          $imgWilayah = 'images/' . strtolower($r->island) . '.jpg';
-        @endphp
         <a href="{{ route('destinations.index', ['island' => $r->island]) }}" 
            class="region-card"
-           @if(file_exists(public_path($imgWilayah)))
-             style="background: linear-gradient(to top, rgba(10, 40, 20, 0.85), rgba(10, 40, 20, 0.3)), url('{{ asset($imgWilayah) }}') center/cover no-repeat;"
-           @endif
+           style="background: linear-gradient(to top, rgba(10, 40, 20, 0.85), rgba(10, 40, 20, 0.3)), url('{{ asset('images/peta-indonesia.jpeg') }}') center/cover no-repeat;"
         >
           <i class="bi bi-geo-alt-fill icon"></i>
           <div class="content">
