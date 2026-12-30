@@ -105,7 +105,7 @@
     <div class="inner">
 
         <!-- Brand -->
-        <a href="{{ route('home') }}" class="brand">
+        <a href="{{ auth()->check() && auth()->user()->role === 'customer' ? route('customer.dashboard') : route('home') }}" class="brand">
             <span class="logo">&gt;&lt;</span>
             <span class="brand-text">
                 <span class="brand-title">{{ $siteName }}</span>
@@ -380,14 +380,19 @@
 
                 <p>
                     <i class="bi bi-envelope"
-                       style="color:var(--gold-300);margin-right:8px"></i>
-                    Email: info@nusareligi.id
+                    style="color:var(--gold-300);margin-right:8px"></i>
+                    Email:
+                    <a href="mailto:info@nusareligi.id">
+                        info@nusareligi.id
+                    </a>
                 </p>
 
                 <p>
                     <i class="bi bi-geo-alt"
-                       style="color:var(--gold-300);margin-right:8px"></i>
-                    Jejak Spiritual & Budaya Nusantara, Yogyakarta, Indonesia.
+                    style="color:var(--gold-300);margin-right:8px"></i>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Yogyakarta%2C+Indonesia" target="_blank" rel="noopener noreferrer">
+                        Jejak Spiritual & Budaya Nusantara, Yogyakarta, Indonesia.
+                    </a>
                 </p>
             </div>
 

@@ -2,6 +2,23 @@
 @section('title', 'Edit Paket Ziarah')
 @section('content')
 
+<style>
+  .dest-grid input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    max-width: 16px !important;
+    max-height: 16px !important;
+    padding: 0 !important;
+    margin: 2px 0 0 0 !important;
+    flex: 0 0 16px !important;
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    cursor: pointer;
+  }
+</style>
+
 <div style="margin-bottom: 24px">
   <div style="margin-bottom: 8px">
     <a href="{{ route('admin.packages.index') }}" style="font-size: 13.5px; color: var(--ink-500)">
@@ -78,10 +95,10 @@
     <div class="form-group" style="margin-bottom: 24px">
       <label style="display:block; margin-bottom:8px">Destinasi yang Dikunjungi</label>
       @php $selected = old('destinations', $package->destinations->pluck('id')->toArray()); @endphp
-      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:10px; max-height:240px; overflow-y:auto; padding:12px; border:1px solid var(--border-light); border-radius:8px; background:#fff">
+      <div class="dest-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:10px; max-height:240px; overflow-y:auto; padding:12px; border:1px solid var(--border-light); border-radius:8px; background:#fff">
         @forelse($destinations as $d)
-          <label style="display:flex; align-items:center; gap:8px; font-weight:400; cursor:pointer; margin:0; font-size:14px">
-            <input type="checkbox" name="destinations[]" value="{{ $d->id }}" {{ in_array($d->id, $selected) ? 'checked' : '' }} style="width:16px; height:16px">
+          <label style="display:flex; align-items:flex-start; gap:8px; font-weight:400; cursor:pointer; margin:0; font-size:14px; line-height:1.4">
+            <input type="checkbox" name="destinations[]" value="{{ $d->id }}" {{ in_array($d->id, $selected) ? 'checked' : '' }}>
             <span>{{ $d->name }} <small style="color:var(--ink-500)">({{ $d->city }})</small></span>
           </label>
         @empty
@@ -93,7 +110,7 @@
 
     <div class="form-group" style="margin-bottom: 28px">
       <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:500">
-        <input type="checkbox" name="is_published" value="1" {{ old('is_published', $package->is_published) ? 'checked' : '' }} style="width:18px; height:18px">
+        <input type="checkbox" name="is_published" value="1" {{ old('is_published', $package->is_published) ? 'checked' : '' }} style="width:18px !important; height:18px !important; flex:0 0 18px !important;">
         <span>Publikasikan paket perjalanan ini</span>
       </label>
     </div>

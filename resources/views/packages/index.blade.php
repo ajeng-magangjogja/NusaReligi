@@ -12,20 +12,13 @@
 <section class="section">
   <div class="container">
     @if($packages->count())
-      <div class="grid grid-4" style="gap: 16px">
+      {{-- Grid Kartu Paket --}}
+      <div class="grid grid-4" style="gap: 16px;">
         @foreach($packages as $p)
           <a href="{{ route('packages.show', $p->slug) }}" class="pkg-card">
             <div class="img" style="overflow: hidden; padding: 0; height: 145px;">
-              @php
-                $pkgImage = match($p->slug) {
-                  'paket-ziarah-wali-songo-3-hari' => 'paket-ziarah.jpeg',
-                  'paket-ziarah-demak-kudus'       => 'hero-menara-kudus-opt.jpg',
-                  default                          => 'paket-ziarah.jpeg',
-                };
-              @endphp
-
               <img 
-                src="{{ $p->image ? asset('storage/' . $p->image) : asset('images/' . $pkgImage) }}" 
+                src="{{ !empty($p->image) ? asset('storage/' . $p->image) : asset('images/storage/packages/Paket-Ziarah.default.png') }}" 
                 alt="{{ $p->name }}"
                 style="width: 100%; height: 100%; object-fit: cover; display: block;"
                 loading="lazy"
@@ -52,7 +45,53 @@
           </a>
         @endforeach
       </div>
-      <div class="pagination">{{ $packages->links() }}</div>
+
+      {{-- Pagination Kapsul di Tengah Bawah --}}
+      @if($packages->hasPages())
+        @php
+          $current = $packages->currentPage();
+          $last = $packages->lastPage();
+
+          if ($current == 1) {
+              $start = 1;
+              $end = min(2, $last);
+          } elseif ($current == $last) {
+              $start = max(1, $last - 1);
+              $end = $last;
+          } elseif ($current % 2 == 0) {
+              $start = $current;
+              $end = min($current + 1, $last);
+          } else {
+              $start = max(1, $current - 1);
+              $end = $current;
+          }
+        @endphp
+
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:28px;">
+          {{-- Tombol Sebelumnya («) --}}
+          @if($packages->onFirstPage())
+            <span style="display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:36px; padding:0 14px; border-radius:999px; border:1px solid #133827; color:#133827; font-size:15px; opacity:0.35; cursor:not-allowed;">&laquo;</span>
+          @else
+            <a href="{{ $packages->previousPageUrl() }}" style="display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:36px; padding:0 14px; border-radius:999px; border:1px solid #133827; color:#133827; font-size:15px; text-decoration:none;">&laquo;</a>
+          @endif
+
+          {{-- Nomor Halaman (Maksimal 2 angka) --}}
+          @for($page = $start; $page <= $end; $page++)
+            @if($page == $current)
+              <span style="display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:36px; padding:0 14px; border-radius:999px; background:#0d3320; border:1px solid #0d3320; color:#ffffff; font-size:14px; font-weight:500;">{{ $page }}</span>
+            @else
+              <a href="{{ $packages->url($page) }}" style="display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:36px; padding:0 14px; border-radius:999px; border:1px solid #133827; color:#133827; font-size:14px; text-decoration:none;">{{ $page }}</a>
+            @endif
+          @endfor
+
+          {{-- Tombol Berikutnya (») --}}
+          @if($packages->hasMorePages())
+            <a href="{{ $packages->nextPageUrl() }}" style="display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:36px; padding:0 14px; border-radius:999px; border:1px solid #133827; color:#133827; font-size:15px; text-decoration:none;">&raquo;</a>
+          @else
+            <span style="display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:36px; padding:0 14px; border-radius:999px; border:1px solid #133827; color:#133827; font-size:15px; opacity:0.35; cursor:not-allowed;">&raquo;</span>
+          @endif
+        </div>
+      @endif
     @else
       <div class="empty">
         <div class="icon"><i class="bi bi-inbox"></i></div>

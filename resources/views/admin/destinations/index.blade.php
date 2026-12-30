@@ -12,7 +12,7 @@
   </a>
 </div>
 
-<div class="table-wrap">
+<div class="table-wrap" style="min-height: 480px;">
   <table class="table">
     <thead>
       <tr>
@@ -73,6 +73,53 @@
   </table>
 </div>
 
-<div class="pagination">{{ $destinations->links() }}</div>
+@if($destinations->hasPages())
+  @php
+    $current = $destinations->currentPage();
+    $last = $destinations->lastPage();
+
+    if ($current == 1) {
+        $start = 1;
+        $end = min(2, $last);
+    } elseif ($current == $last) {
+        $start = max(1, $last - 1);
+        $end = $last;
+    } elseif ($current % 2 == 0) {
+        $start = $current;
+        $end = min($current + 1, $last);
+    } else {
+        $start = max(1, $current - 1);
+        $end = $current;
+    }
+  @endphp
+
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; margin-top:20px; font-size:13px; color:var(--ink-500); text-align:center;">
+
+    <div style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+      {{-- Tombol Sebelumnya --}}
+      @if($destinations->onFirstPage())
+        <span class="btn btn-sm btn-outline" style="opacity:0.45; pointer-events:none;">&laquo;</span>
+      @else
+        <a href="{{ $destinations->previousPageUrl() }}" class="btn btn-sm btn-outline">&laquo;</a>
+      @endif
+
+      {{-- Nomor Halaman (Maksimal 2 angka) --}}
+      @for($page = $start; $page <= $end; $page++)
+        @if($page == $current)
+          <span class="btn btn-sm btn-primary" style="min-width:32px; justify-content:center;">{{ $page }}</span>
+        @else
+          <a href="{{ $destinations->url($page) }}" class="btn btn-sm btn-outline" style="min-width:32px; justify-content:center;">{{ $page }}</a>
+        @endif
+      @endfor
+
+      {{-- Tombol Berikutnya --}}
+      @if($destinations->hasMorePages())
+        <a href="{{ $destinations->nextPageUrl() }}" class="btn btn-sm btn-outline">&raquo;</a>
+      @else
+        <span class="btn btn-sm btn-outline" style="opacity:0.45; pointer-events:none;">&raquo;</span>
+      @endif
+    </div>
+  </div>
+@endif
 
 @endsection

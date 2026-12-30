@@ -41,6 +41,9 @@ class TourPackageController extends Controller
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('packages', 'public');
+        } else {
+            // Otomatis pakai gambar default jika tidak upload foto manual
+            $data['image'] = 'packages/Paket-Ziarah.default.png';
         }
 
         $data['slug'] = Str::slug($data['name']) . '-' . uniqid();
@@ -78,11 +81,14 @@ class TourPackageController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            // Hapus gambar lama jika ada
-            if ($package->image && Storage::disk('public')->exists($package->image)) {
+            // Hapus gambar lama jika ada (kecuali gambar default)
+            if ($package->image && $package->image !== 'packages/Paket-Ziarah.default.png' && Storage::disk('public')->exists($package->image)) {
                 Storage::disk('public')->delete($package->image);
             }
             $data['image'] = $request->file('image')->store('packages', 'public');
+        } elseif (empty($package->image)) {
+            // Jika sebelumnya gambar kosong, otomatis isi default
+            $data['image'] = 'packages/Paket-Ziarah.default.png';
         }
 
         $data['is_published'] = $request->boolean('is_published');
@@ -97,7 +103,8 @@ class TourPackageController extends Controller
 
     public function destroy(TourPackage $package)
     {
-        if ($package->image && Storage::disk('public')->exists($package->image)) {
+        // Jangan hapus file gambar default saat paket dihapus
+        if ($package->image && $package->image !== 'packages/Paket-Ziarah.default.png' && Storage::disk('public')->exists($package->image)) {
             Storage::disk('public')->delete($package->image);
         }
 

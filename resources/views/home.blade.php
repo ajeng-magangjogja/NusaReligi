@@ -146,7 +146,7 @@
   </div>
 </section>
 
-<!-- 5. Tour Packages -->
+<!-- 5. Tour Packages (Grid 4 & Compact Cards) -->
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -159,28 +159,32 @@
       </a>
     </div>
 
-    <div class="grid grid-3">
-      @forelse($packages as $p)
+    <div class="grid grid-4" style="gap: 16px;">
+      @forelse($packages->take(4) as $p)
         <a href="{{ route('packages.show', $p->slug) }}" class="pkg-card">
-          <div class="img" style="overflow: hidden; padding: 0;">
-            @if($p->image)
-              <img 
-                src="{{ asset('storage/' . $p->image) }}" 
-                alt="{{ $p->name }}" 
-                style="width: 100%; height: 100%; object-fit: cover; display: block;"
-                loading="lazy"
-              >
-            @else
-              <i class="bi bi-bus-front"></i>
-            @endif
+          <div class="img" style="overflow: hidden; padding: 0; height: 140px;">
+            <img 
+              src="{{ !empty($p->image) ? asset('storage/' . $p->image) : asset('images/storage/packages/Paket-Ziarah.default.png') }}" 
+              alt="{{ $p->name }}" 
+              style="width: 100%; height: 100%; object-fit: cover; display: block;"
+              loading="lazy"
+            >
           </div>
-          <div class="meta">
-            <span class="badge badge-gold" style="align-self:flex-start; margin-bottom:10px">Paket Resmi</span>
-            <h3>{{ $p->name }}</h3>
-            <p class="route"><i class="bi bi-signpost-split" style="color:var(--gold-500)"></i> {{ $p->route ?? 'Rute fleksibel & terorganisir' }}</p>
-            <p class="duration"><i class="bi bi-clock-history" style="color:var(--gold-500)"></i> {{ $p->duration }}</p>
+          <div class="meta" style="padding: 12px;">
+            <span class="badge badge-gold" style="align-self:flex-start; margin-bottom:6px; font-size:10.5px; padding:2px 7px;">Paket Resmi</span>
+            <h3 style="font-size: 15px; line-height: 1.35; margin-bottom: 6px;">{{ $p->name }}</h3>
+            <p class="route" style="font-size: 11.5px; margin-bottom: 4px;">
+              <i class="bi bi-signpost-split" style="color:var(--gold-500)"></i>
+              {{ $p->itinerary ? \Illuminate\Support\Str::limit(trim($p->itinerary), 45) : ($p->route ?? 'Rute fleksibel & terorganisir') }}
+            </p>
+            <p class="duration" style="font-size: 11.5px; margin-bottom: 8px;">
+              <i class="bi bi-clock-history" style="color:var(--gold-500)"></i> {{ $p->duration }}
+            </p>
             @if($p->price)
-              <p class="price">Rp {{ number_format($p->price, 0, ',', '.') }} <span style="font-size:12px; font-weight:normal; color:var(--ink-400)">/ orang</span></p>
+              <p class="price" style="font-size: 14px; margin-top: auto;">
+                Rp {{ number_format($p->price, 0, ',', '.') }}
+                <span style="font-size:11px; font-weight:normal; color:var(--ink-400)">/ orang</span>
+              </p>
             @endif
           </div>
         </a>
