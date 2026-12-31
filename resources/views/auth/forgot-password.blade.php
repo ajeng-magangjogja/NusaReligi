@@ -1,25 +1,32 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-    </div>
+    <h2 style="color:var(--green);margin:0 0 12px;text-align:center">Lupa Password</h2>
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <p style="font-size:13.5px; color:var(--ink-700, #4b5563); line-height:1.6; text-align:center; margin:0 0 20px;">
+        Lupa password? Tidak masalah. Masukkan alamat email Anda, dan kami akan mengirimkan tautan untuk mengatur ulang password Anda.
+    </p>
+
+    <!-- Pesan Status (jika email berhasil dikirim) -->
+    @if (session('status'))
+        <div style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:16px;">
+            {{ session('status') }}
+        </div>
+    @endif
 
     <form method="POST" action="{{ route('password.email') }}">
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <!-- Alamat Email -->
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" class="form-control" type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="nama@email.com">
+            @error('email')
+                <div style="color:#991b1b;font-size:13px;margin-top:4px">{{ $message }}</div>
+            @enderror
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;">
+            <a href="{{ route('login') }}" style="font-size:13px">Kembali ke Login</a>
+            <button type="submit" class="btn btn-primary" style="margin-left:auto">Lanjut Reset Password</button>
         </div>
     </form>
 </x-guest-layout>

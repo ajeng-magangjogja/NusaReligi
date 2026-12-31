@@ -15,11 +15,11 @@
 <div class="card" style="width:100%; max-width:440px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border-light)">
   <div class="card-body" style="padding: 36px 32px">
     <div style="text-align:center; margin-bottom: 24px">
-      <a href="{{ route('home') }}" class="brand" style="justify-content:center">
+      <a href="{{ route('home') }}" class="brand" style="justify-content:center; gap:10px;">
         <span class="logo">&gt;&lt;</span>
-        <div style="text-align:left">
-          <span class="brand-title" style="color:var(--green-900)">Nusa Religi</span>
-          <span class="brand-sub" style="color:var(--gold-600)">Wisata Ziarah Nusantara</span>
+        <div style="display:flex; flex-direction:column; align-items:flex-start; line-height:1.2;">
+          <span class="brand-title" style="color:var(--green-900); display:block;">Nusa Religi</span>
+          <span class="brand-sub" style="color:var(--gold-600); display:block; margin-top:2px;">Wisata Ziarah Nusantara</span>
         </div>
       </a>
     </div>

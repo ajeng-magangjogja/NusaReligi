@@ -161,20 +161,6 @@
 
                     <div id="accountMenu" class="account-menu">
 
-                        @if(auth()->user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}"
-                               class="account-menu-link">
-                                <i class="bi bi-speedometer2"></i>
-                                Dashboard Admin
-                            </a>
-                        @else
-                            <a href="{{ route('customer.dashboard') }}"
-                               class="account-menu-link">
-                                <i class="bi bi-grid"></i>
-                                Dashboard
-                            </a>
-                        @endif
-
                         <a href="{{ route('profile.edit') }}"
                            class="account-menu-link">
                             <i class="bi bi-person"></i>

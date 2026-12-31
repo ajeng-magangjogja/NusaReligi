@@ -80,7 +80,7 @@
             @error('password_confirmation')<div style="color:#991b1b;font-size:13px;margin-top:4px">{{ $message }}</div>@enderror
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;">
             <a href="{{ route('login') }}" style="font-size:13px">Sudah punya akun?</a>
             <button type="submit" class="btn btn-primary" style="margin-left:auto">Daftar</button>
         </div>
