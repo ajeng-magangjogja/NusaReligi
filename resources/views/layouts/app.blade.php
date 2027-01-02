@@ -331,7 +331,7 @@
                 </p>
 
                 <p style="margin-top:16px">
-                    <a href="https://wa.me/{{ $wa }}"
+                    <a href="https://wa.me/{{ $wa }}?text={{ urlencode('Halo Admin Nusa Religi, saya ingin konsultasi perjalanan ziarah.') }}"
                        target="_blank"
                        class="btn btn-sm btn-outline-gold">
                         <i class="bi bi-whatsapp"></i>

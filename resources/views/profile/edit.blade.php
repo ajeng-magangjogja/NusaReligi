@@ -40,6 +40,9 @@
                     @include('profile.partials.update-password-form')
                 </div>
 
+                {{-- HAPUS AKUN --}}
+                @include('profile.partials.delete-user-form')
+
             </div>
         </div>
     </div>
@@ -99,6 +102,19 @@
             box-shadow: 0 5px 20px rgba(70, 48, 25, .04);
         }
 
+        .profile-card-danger {
+            grid-column: 1 / -1;
+            width: fit-content;
+            max-width: 100%;
+            border-color: #f0d6d4;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .profile-card-danger:hover {
+            background: #fffafa;
+        }
+
         .profile-card-heading {
             display: flex;
             align-items: center;
@@ -119,6 +135,11 @@
             justify-content: center;
             font-size: 19px;
             flex-shrink: 0;
+        }
+
+        .profile-icon-danger {
+            background: #fdf2f2;
+            color: #c0392b;
         }
 
         .profile-card-heading h2 {
@@ -189,6 +210,39 @@
             background: #6f532e;
         }
 
+        .profile-button-danger {
+            border: none;
+            border-radius: 8px;
+            background: #c0392b;
+            color: white;
+            padding: 11px 21px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            width: fit-content;
+        }
+
+        .profile-button-danger:hover {
+            background: #a93226;
+        }
+
+        .profile-button-secondary {
+            border: 1px solid #e6ddd1;
+            border-radius: 8px;
+            background: #fff;
+            color: #594737;
+            padding: 11px 21px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .profile-button-secondary:hover {
+            background: #f6efe2;
+        }
+
         .profile-success {
             color: #47734c;
             font-size: 12px;
@@ -213,10 +267,6 @@
         @media (max-width: 700px) {
             .profile-page {
                 padding: 35px 15px 50px;
-            }
-
-            .profile-container {
-                max-width: 100%;
             }
 
             .profile-sections {

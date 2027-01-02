@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
+            $table->string('category')->nullable(); // keluarga, rombongan, mandiri, open-trip
             $table->string('image')->nullable();
             $table->text('description')->nullable();
             $table->text('itinerary')->nullable();

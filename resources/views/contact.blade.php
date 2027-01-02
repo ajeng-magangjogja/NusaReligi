@@ -40,13 +40,14 @@
             <i class="bi bi-envelope-at" style="color:var(--gold-500); font-size:16px; margin-top:2px"></i>
             <div>
               <strong>Surat Elektronik:</strong><br>
-              info@nusareligi.id
+              <a href="mailto:info@nusareligi.id">info@nusareligi.id</a>
             </div>
           </div>
           <div style="display:flex; align-items:flex-start; gap:10px">
             <i class="bi bi-shield-check" style="color:var(--gold-500); font-size:16px; margin-top:2px"></i>
             <div>
               <strong>Layanan Terpercaya:</strong><br>
+              NusaReligi.id adalah platform resmi untuk informasi ziarah makam Sunan dan wisata religi di Nusantara. Semua layanan kami dikelola oleh tim profesional yang berpengalaman dalam perjalanan spiritual.
               Informasi akurat dan transparan untuk seluruh jamaah peziarah.
             </div>
           </div>

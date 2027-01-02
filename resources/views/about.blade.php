@@ -24,7 +24,7 @@
         <ul class="feature-list" style="font-size: 13px; line-height: 1.5; gap: 8px;">
           <li>
             <i class="bi bi-check-circle-fill" style="font-size: 14px;"></i>
-            <span>Menyediakan basis data destinasi ziarah makam para Sunan yang sahih, terperinci, dan mudah diakses.</span>
+            <span>Menyediakan layanan destinasi ziarah makam para Sunan yang sahih, terperinci, dan mudah diakses.</span>
           </li>
           <li>
             <i class="bi bi-check-circle-fill" style="font-size: 14px;"></i>
@@ -55,7 +55,9 @@
           </p>
           <p style="font-size: 13px; margin-bottom: 0; display:flex; align-items:center; gap:8px">
             <i class="bi bi-geo-alt" style="color: var(--gold-500); font-size: 15px"></i>
-            <span>Jejak Spiritual & Wisata Ziarah Nusantara, Yogyakarta, Indonesia</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Yogyakarta,+Indonesia" target="_blank" rel="noopener noreferrer">
+              Jejak Spiritual & Wisata Ziarah Nusantara, Yogyakarta, Indonesia
+            </a>
           </p>
         </div>
 

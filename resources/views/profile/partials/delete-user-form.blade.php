@@ -1,55 +1,58 @@
-<section class="space-y-6">
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Delete Account') }}
-        </h2>
+<div class="profile-card profile-card-danger" onclick="openDeleteModal()">
+    <div class="profile-card-heading" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+        <div class="profile-icon profile-icon-danger">
+            <i class="bi bi-trash3"></i>
+        </div>
+        <div>
+            <h2>Hapus Akun</h2>
+            <p>Hapus akun Anda beserta seluruh datanya secara permanen.</p>
+        </div>
+    </div>
+</div>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
-        </p>
-    </header>
-
-    <x-danger-button
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Delete Account') }}</x-danger-button>
-
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+{{-- Modal Konfirmasi Hapus Akun --}}
+<div id="deleteAccountModal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; padding: 16px;">
+    <div style="background: #fff; border-radius: 12px; width: 100%; max-width: 440px; padding: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); font-family: 'Plus Jakarta Sans', sans-serif;">
+        <form method="post" action="{{ route('profile.destroy') }}">
             @csrf
             @method('delete')
 
-            <h2 class="text-lg font-medium text-gray-900">
-                {{ __('Are you sure you want to delete your account?') }}
+            <h2 style="color: #493525; font-size: 17px; font-weight: 700; margin: 0 0 8px;">
+                Yakin ingin menghapus akun Anda?
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
+            <p style="color: #887b6c; font-size: 12.5px; line-height: 1.6; margin: 0;">
+                Tindakan ini tidak dapat dibatalkan. Seluruh data akun Anda akan dihapus secara permanen.
             </p>
 
-            <div class="mt-6">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
+            <div style="margin-top: 22px; display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="profile-button-secondary" onclick="closeDeleteModal()">
+                    Batal
+                </button>
 
-                <x-text-input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Password') }}"
-                />
-
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
-            </div>
-
-            <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
-                    {{ __('Cancel') }}
-                </x-secondary-button>
-
-                <x-danger-button class="ms-3">
-                    {{ __('Delete Account') }}
-                </x-danger-button>
+                <button type="submit" class="profile-button-danger">
+                    Ya, Hapus Akun
+                </button>
             </div>
         </form>
-    </x-modal>
-</section>
+    </div>
+</div>
+
+<script>
+    function openDeleteModal() {
+        const modal = document.getElementById('deleteAccountModal');
+        modal.style.display = 'flex';
+    }
+
+    function closeDeleteModal() {
+        const modal = document.getElementById('deleteAccountModal');
+        modal.style.display = 'none';
+    }
+
+    // Tutup modal kalau klik di luar kotak putih
+    document.getElementById('deleteAccountModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeDeleteModal();
+        }
+    });
+</script>
